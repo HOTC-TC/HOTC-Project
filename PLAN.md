@@ -35,6 +35,8 @@ Walkthroughs go one step at a time: give one step, then wait for Mack to say it'
 
 Done: Founder's Story replaced with the 11/29 version (photos unchanged: Mack chose to keep the ribbon-cutting photo), click-to-open definitions for Learn/Grow/Engage/Heal on About (home "Learn More" buttons open them), Adult Programming services as description boxes like Youth, Youth page no longer calls the program "Your Recipe for Healing", and a "Your Recipe for Healing" YouTube channel section (Youth page) plus YouTube links in the header, footer and Contact page. Home tagline is now "Learn. Grow. Engage. Heal." (the old one is now the YouTube channel's name).
 
+2026-12-15: Founder's Story photos replaced with two new ones from the client: the Cherie + I'Lexsis selfie in navy HOTC sweatshirts (larger, behind) and I'Lexsis in the "See Me Not My Disability" shirt (front). Layout changed to two tall prints. Also fixed the phone layout, where both photos had been slipping out of place. `ribbon-cutting.jpg` and `cherie-and-ilexsis-enhanced.jpg` are now unused.
+
 Still open:
 - **Sponsorship form:** the client sent a `file:///media/fuse/drivefs-…` path, which is a file on their Chromebook, not a link. Ask them to put `HOTC_Updated_Sponsorship_Donation_Form.pdf` in the shared Drive folder, then save it over `assets/docs/HOTC-Sponsorship-Form.pdf`.
 - **Facebook / Instagram / YouTube links:** couldn't be checked from the build environment (those sites are blocked there). Click each one on the live site.
