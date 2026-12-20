@@ -23,12 +23,12 @@ const CONTACT = {
 };
 
 const NAV = [
-  { id: "home", href: "index.html", label: "Home" },
-  { id: "adult", href: "adult-programming.html", label: "Adult Programming", tab: "adult" },
-  { id: "youth", href: "youth-families.html", label: "Youth (K–15) and Families", tab: "youth" },
-  { id: "about", href: "about.html", label: "About" },
-  { id: "involved", href: "get-involved.html", label: "Get Involved" },
-  { id: "contact", href: "contact.html", label: "Contact" },
+  { id: "home", href: "./", label: "Home" },
+  { id: "adult", href: "adult-programming", label: "Adult Programming", tab: "adult" },
+  { id: "youth", href: "youth-families", label: "Youth (K–15) and Families", tab: "youth" },
+  { id: "about", href: "about", label: "About" },
+  { id: "involved", href: "get-involved", label: "Get Involved" },
+  { id: "contact", href: "contact", label: "Contact" },
 ];
 
 const ICONS = {
@@ -84,7 +84,7 @@ function renderLayout() {
 
   document.getElementById("site-header").innerHTML = `
     <div class="site-header"><div class="wrap">
-      <a class="brand" href="index.html">
+      <a class="brand" href="./">
         <img src="assets/logo/hotc-logo-160.png" alt="Heart of the City Development Center home" width="132" height="160">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">${icon("menu")}</button>
@@ -93,7 +93,7 @@ function renderLayout() {
         <a class="social" href="${CONTACT.facebookHref}" aria-label="Facebook">${icon("facebook")}</a>
         <a class="social" href="${CONTACT.instagramHref}" aria-label="Instagram">${icon("instagram")}</a>
         <a class="social" href="${CONTACT.youtubeHref}" aria-label="YouTube: Your Recipe for Healing">${icon("youtube")}</a>
-        <a class="btn btn--purple" href="contact.html">Contact Us</a>
+        <a class="btn btn--purple" href="contact">Contact Us</a>
       </nav>
     </div></div>
     <div class="announcement" id="site-announcement" role="region" aria-label="Announcement" hidden></div>`;
@@ -134,7 +134,7 @@ function renderLayout() {
         </div>
       </div>
       <div class="footer-bar"><span>Education</span><span>Empowerment</span><span>Inclusion</span><span>Support</span><span>Healing</span><span>Stronger Communities</span></div>
-      <p class="footer-legal">© ${new Date().getFullYear()} Heart of the City Development Center · <a href="terms.html">Terms of Use &amp; Privacy</a></p>
+      <p class="footer-legal">© ${new Date().getFullYear()} Heart of the City Development Center · <a href="terms">Terms of Use &amp; Privacy</a></p>
     </footer>`;
 
   const toggle = document.querySelector(".nav-toggle");
@@ -216,7 +216,7 @@ function initAnimations() {
   document.documentElement.classList.add("js-anim");
 }
 
-/* About: the four core values open to show their definition. A link like about.html#grow opens that one. */
+/* About: the four core values open to show their definition. A link like about#grow opens that one. */
 function initValues() {
   const open = () => {
     const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
