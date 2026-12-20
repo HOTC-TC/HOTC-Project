@@ -1,6 +1,13 @@
 /* Heart of the City Development Center — shared header/footer, nav and forms.
    The header and footer live here so all six pages stay in sync: edit them once. */
 
+/* Show clean addresses: /about.html becomes /about and /index.html becomes /, without reloading.
+   Only on the live site: opened from a file on disk, the address has to keep its .html. */
+if (location.protocol.startsWith("http") && /\.html$/.test(location.pathname)) {
+  const clean = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+  history.replaceState(null, "", clean + location.search + location.hash);
+}
+
 const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxuyxw0Tp0sZW-5oX-0dMrNHbBDrFR7w8jiLk6H9APdGoKfegdEhIWdvjk8oCMk-QwlJA/exec";
 
 // TODO(hookup): paste the MailerLite embedded form's action URL here. In MailerLite: Forms > Embedded forms >
