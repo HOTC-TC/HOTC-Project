@@ -122,7 +122,10 @@ async function applyPhotos() {
         .then(() => {
           img.src = src;
           img.removeAttribute("srcset");
-          if (row.description) img.alt = row.description;
+          // The crop position and description in the HTML belong to the built-in photo, not this one.
+          // Photos that aren't square lose more from the bottom than the top, to keep faces in.
+          img.style.objectPosition = "50% 25%";
+          img.alt = row.description || "Photo from Heart of the City Development Center";
         })
         .catch(() => console.warn(`[HOTC content] photo for "${row.slot}" did not load. Is it shared as "Anyone with the link"?`));
     });

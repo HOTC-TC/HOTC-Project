@@ -18,6 +18,8 @@ function setupContentSheet() {
   const guide = makeTab(book, "How to use", ["Heart of the City website: how to update it"], [
     ["Changes show on the website within about 5 minutes. Refresh the page to see them."],
     [""],
+    ["PHOTOS and BOARD tabs: crop the photo to a SQUARE before you upload it (phones can do this: Edit > Crop > Square). Every photo spot on the site is a square, so what you see is what will show."],
+    ["  The one exception is site-background, which needs a wide photo."],
     ["PHOTOS tab: upload the photo to the Photos folder in Google Drive, right-click it > Share > Copy link,"],
     ["  then paste the link into the Drive link column of the spot you want to change. Leave it blank to keep the current photo."],
     ["  Description: one sentence saying what is in the photo (read aloud to visitors who use screen readers)."],
