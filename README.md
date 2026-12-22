@@ -9,6 +9,9 @@ Plain HTML/CSS/JS. No build step. Open `index.html` in a browser to preview.
 - `js/main.js`: the header, footer and newsletter band (edit once, all pages update), the Key Focus tabs, and the forms.
 - `assets/logo/`, `assets/img/`: web-sized logo and photos.
 - `apps-script/Code.gs`: contact form backend, not deployed yet.
+- `404.html`, `robots.txt`, `sitemap.xml`: the "page not found" page and the files search engines read. Add new pages to the sitemap.
+- `contact-us.html`, `adultdayprogram.html`, `take-action.html`, `sponsor.html`, `events.html`: forward the old website's addresses to the new pages.
+- `assets/img/share-card.jpg`: the preview image shown when a link is shared on Facebook or in a text.
 
 ## Publish to GitHub Pages
 Push this folder to a GitHub repo, then Settings > Pages > Deploy from branch > `main` / root.

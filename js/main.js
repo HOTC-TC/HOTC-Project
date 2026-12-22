@@ -1,9 +1,13 @@
 /* Heart of the City Development Center — shared header/footer, nav and forms.
    The header and footer live here so all six pages stay in sync: edit them once. */
 
+/* True when previewing on a computer (from the folder, or a preview server like VS Code's Live Server).
+   Only the live site knows "terms" means terms.html, so previews keep the .html. */
+const IS_PREVIEW = location.protocol === "file:" || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+
 /* Show clean addresses: /about.html becomes /about and /index.html becomes /, without reloading.
-   Only on the live site: opened from a file on disk, the address has to keep its .html. */
-if (location.protocol.startsWith("http") && /\.html$/.test(location.pathname)) {
+   Only on the live site: in a preview, reloading the clean address would fail. */
+if (!IS_PREVIEW && /\.html$/.test(location.pathname)) {
   const clean = location.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
   history.replaceState(null, "", clean + location.search + location.hash);
 }
@@ -14,6 +18,7 @@ const FORM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxuyxw0Tp0sZW-5oX
 // "Website sign-up" > HTML code, the <form action="..."> value. It looks like
 // https://assets.mailerlite.com/jsonp/<account id>/forms/<form id>/subscribe
 // While this is empty, the newsletter box shows a "not connected yet" message.
+// When you connect it, also name MailerLite in the privacy notice (terms.html, section 8).
 const NEWSLETTER_ENDPOINT = "";
 
 const CONTACT = {
@@ -233,7 +238,18 @@ function initValues() {
   window.addEventListener("hashchange", open);
 }
 
+/* In a preview, put the file names back on page links. The live site skips this. */
+function fixLocalLinks() {
+  if (!IS_PREVIEW) return;
+  document.querySelectorAll("a[href]").forEach((a) => {
+    const href = a.getAttribute("href");
+    if (href === "./") a.setAttribute("href", "index.html");
+    else if (/^[a-z-]+(#.*)?$/.test(href)) a.setAttribute("href", href.replace(/^[a-z-]+/, "$&.html"));
+  });
+}
+
 renderLayout();
+fixLocalLinks();
 initForms();
 initValues();
 initAnimations();
