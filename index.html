@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <!-- Security: the browser only runs our own scripts and only talks to the services listed here. Adding an outside service (map, video, form)? Add it here on every page. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https://*.googleusercontent.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com https://script.google.com https://assets.mailerlite.com; frame-src https://www.google.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Heart of the City Development Center</title>
   <meta name="description" content="Inclusive opportunities for individuals and families to learn, grow, engage, and heal. Saginaw, Michigan.">
@@ -203,7 +205,7 @@
   </main>
 
   <div id="site-footer"></div>
-  <script src="js/main.js?v=9"></script>
+  <script src="js/main.js?v=10"></script>
   <script src="js/content.js?v=2"></script>
 </body>
 </html>

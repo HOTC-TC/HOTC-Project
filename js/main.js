@@ -117,7 +117,7 @@ function renderLayout() {
         <p>Be the first to hear about exciting programs, upcoming events, community initiatives, and opportunities to get involved at Heart of the City Development Center—delivered straight to your inbox.</p>
       </div>
       <form data-form="newsletter" novalidate>
-        <input type="email" name="email" required autocomplete="email" placeholder="you@example.com" aria-label="Email address">
+        <input type="email" name="email" required maxlength="254" autocomplete="email" placeholder="you@example.com" aria-label="Email address">
         <button class="btn btn--purple" type="submit">Sign Up</button>
         <p class="form-status" role="status"></p>
       </form>
@@ -231,7 +231,9 @@ function initAnimations() {
 /* About: the four core values open to show their definition. A link like about#grow opens that one. */
 function initValues() {
   const open = () => {
-    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    let id = location.hash.slice(1);
+    try { id = decodeURIComponent(id); } catch { return; } // a malformed address like about#% must not stop the page
+    const target = id && document.getElementById(id);
     if (target && target.matches("details.value-card")) target.open = true;
   };
   open();
